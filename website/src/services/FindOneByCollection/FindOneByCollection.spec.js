@@ -1,7 +1,9 @@
 import React, { render, screen } from "@testing-library/react";
 
-import GetData from "./FindOneByCollection";
+import FindOneByCollection from "./FindOneByCollection";
 
-describe("GetData", () => {
-    
+describe("FindOneByCollection", () => {
+    it("exports the collection helper", () => {
+        expect(FindOneByCollection).toBeTypeOf("function");
+    });
 });

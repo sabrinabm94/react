@@ -1,25 +1,14 @@
-import { db, databaseRef, push, set } from "../../init-firebase";
+const SetData = async (collection, form) => {
+    if (!collection || !form) {
+        throw new Error("Invalid collection or form data");
+    }
 
-const SetData = (collection, form) => {
-    return new Promise((resolve, reject) => {
-        if (collection && form) {
-            const newRef = push(databaseRef(db, collection)); // Cria uma nova referência para o nó da coleção
-
-            // Salva os dados no nó com o ID gerado automaticamente
-            set(newRef, form)
-                .then(() => {
-                    // Adiciona o ID gerado ao objeto form
-                    form.id = newRef.key;
-                    resolve(form); // Resolve a Promise com os dados completos, incluindo o ID
-                    alert("Sucess!");
-                })
-                .catch(error => {
-                    reject(error); // Rejeita a Promise em caso de erro no salvamento
-                });
-        } else {
-            reject(new Error("Invalid collection or form data"));
-        }
-    });
+    const { db, databaseRef, push, set } = await import("../../firebase-database");
+    const newRef = push(databaseRef(db, collection));
+    await set(newRef, form);
+    form.id = newRef.key;
+    alert("Sucess!");
+    return form;
 };
 
 export default SetData;

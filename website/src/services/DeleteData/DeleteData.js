@@ -1,23 +1,17 @@
-import { db, databaseRef, remove } from "../../init-firebase";
+async function DeleteData(collection, id) {
+    if (!collection || !id) {
+        throw new Error("Invalid collection or id");
+    }
 
-function DeleteData(collection, id) {
-    return new Promise((resolve, reject) => {
-        if (!collection || !id) {
-            reject("Invalid collection or id");
-            return;
-        }
+    const { db, databaseRef, remove } = await import("../../firebase-database");
+    const dataRef = databaseRef(db, `${collection}/${id}`);
 
-        const dataRef = databaseRef(db, `${collection}/${id}`);
-        
-        remove(dataRef)
-            .then(() => {
-                resolve();  // Resolving without data as there's no return value from remove
-            })
-            .catch((error) => {
-                console.error(`Error deleting item with id: ${id}`, error);
-                reject(error);
-            });
-    });
+    try {
+        await remove(dataRef);
+    } catch (error) {
+        console.error(`Error deleting item with id: ${id}`, error);
+        throw error;
+    }
 }
 
 export default DeleteData;

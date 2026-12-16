@@ -5,8 +5,11 @@ coverage/
 next/
 
 # envs
-.env
-*env
+.env*
+!.env.sample
+env.local
+env.sample
+!env.sample
 
 # firebase
 yes/

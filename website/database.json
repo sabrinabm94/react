@@ -31,7 +31,7 @@
     "-N6o2JrC0-mq0r8cOQL4": {
       "form": {
         "content": "We are specialized in the management, publishing, marketing and licensing of the franchises, which consists of electronic games, collectible card games, anime, manga, feature films, toys and other products.",
-        "file": "https://firebasestorage.googleapis.com/v0/b/website-sabrinabm94.appspot.com/o/companyElements%2Fglobe.png?alt=media&token=a3d7e8cc-43c8-458f-aee9-2dab4e4b4471",
+        "file": "https://firebasestorage.googleapis.com/v0/b/website-sabrinabm94.appspot.com/o/companyElements%2Fglobe.png?alt=media",
         "id": "-N6o2JrC0-mq0r8cOQL4",
         "name": "NextGen"
       }
@@ -43,7 +43,7 @@
         "address": "Chicago, US",
         "content": "Contact us and we\"ll get back to you within 24 hours.",
         "email": "email@email.com",
-        "file": "https://firebasestorage.googleapis.com/v0/b/website-sabrinabm94.appspot.com/o/contactElements%2Fmap.jpg?alt=media&token=f402529c-eb02-4e40-9899-e2aff09325fd",
+        "file": "https://firebasestorage.googleapis.com/v0/b/website-sabrinabm94.appspot.com/o/contactElements%2Fmap.jpg?alt=media",
         "id": "-N6o61BXsWfD3axX64Gx",
         "phone": "+00 1515151515"
       }
@@ -75,7 +75,7 @@
   "portfolioElements": {
     "-N6o4-lwZo41_q1Ald4F": {
       "form": {
-        "file": "https://firebasestorage.googleapis.com/v0/b/website-sabrinabm94.appspot.com/o/portfolioElements%2Fjolteon.png?alt=media&token=422351ec-71c8-4a58-8a67-e7c3548cc317",
+        "file": "https://firebasestorage.googleapis.com/v0/b/website-sabrinabm94.appspot.com/o/portfolioElements%2Fjolteon.png?alt=media",
         "id": "-N6o4-lwZo41_q1Ald4F",
         "subtitle": "The best pokemon in the world",
         "title": "Jolteon"
@@ -83,7 +83,7 @@
     },
     "-N6o44pcjLMJm5EY_woo": {
       "form": {
-        "file": "https://firebasestorage.googleapis.com/v0/b/website-sabrinabm94.appspot.com/o/portfolioElements%2Fumbreon.png?alt=media&token=e37b28ad-ff7e-46de-a97d-cbe7b6fdbc1d",
+        "file": "https://firebasestorage.googleapis.com/v0/b/website-sabrinabm94.appspot.com/o/portfolioElements%2Fumbreon.png?alt=media",
         "id": "-N6o44pcjLMJm5EY_woo",
         "subtitle": "The dark pokemon",
         "title": "Umbreon"
@@ -91,7 +91,7 @@
     },
     "-N6o47aXATByW4qb4YrH": {
       "form": {
-        "file": "https://firebasestorage.googleapis.com/v0/b/website-sabrinabm94.appspot.com/o/portfolioElements%2Fglaceon.png?alt=media&token=4192c42f-1097-4069-8f8a-30cdad2de4de",
+        "file": "https://firebasestorage.googleapis.com/v0/b/website-sabrinabm94.appspot.com/o/portfolioElements%2Fglaceon.png?alt=media",
         "id": "-N6o47aXATByW4qb4YrH",
         "subtitle": "Sooo icy",
         "title": "Glaceon"

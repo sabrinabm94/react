@@ -1,6 +1,38 @@
 {
   "rules": {
-    ".read": true,
-    ".write": true
+    "aboutElements": {
+      ".read": true,
+      ".write": "auth != null && auth.token.admin == true"
+    },
+    "companyElements": {
+      ".read": true,
+      ".write": "auth != null && auth.token.admin == true"
+    },
+    "contactElements": {
+      ".read": true,
+      ".write": "auth != null && auth.token.admin == true"
+    },
+    "costumersElements": {
+      ".read": true,
+      ".write": "auth != null && auth.token.admin == true"
+    },
+    "portfolioElements": {
+      ".read": true,
+      ".write": "auth != null && auth.token.admin == true"
+    },
+    "pricingElements": {
+      ".read": true,
+      ".write": "auth != null && auth.token.admin == true"
+    },
+    "servicesElements": {
+      ".read": true,
+      ".write": "auth != null && auth.token.admin == true"
+    },
+    "clientsContactElements": {
+      ".read": "auth != null && auth.token.admin == true",
+      ".write": "auth != null && auth.token.admin == true"
+    },
+    ".read": false,
+    ".write": "auth != null && auth.token.admin == true"
   }
 }

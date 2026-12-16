@@ -1,35 +1,19 @@
-import { db, databaseRef, child, get } from "../../init-firebase";
+async function FindAllByCollection(collection) {
+    const { db, databaseRef, child, get } = await import("../../firebase-database");
+    const collectionRef = child(databaseRef(db), collection);
+    const snapshot = await get(collectionRef);
 
-const dbRef = databaseRef(db);
+    if (!snapshot.exists()) return [];
 
-function FindAllByCollection(collection) {
-    return new Promise((resolve, reject) => {
-        try {
-            const collectionRef = child(dbRef, collection);
+    return Object.entries(snapshot.val()).map(([id, value]) => {
+        const record = value?.form && typeof value.form === "object"
+            ? value.form
+            : value;
 
-            get(collectionRef).then((snapshot) => {
-                if (snapshot.exists()) {
-                    const data = snapshot.val();
-                    const elementsArray = [];
-
-                    // Mapeia cada chave do objeto de dados
-                    Object.keys(data).forEach((index, key) => {
-                        // Acessa diretamente o campo 'form' dentro de data[key]
-                        const element = {
-                            id: index,
-                            ...data[index],
-                        };
-                        elementsArray.push(element); // Adiciona o elemento ao array
-                    });
-
-                    resolve(elementsArray); // Resolve a promise com o array de elementos
-                } else {
-                    resolve([]); // Resolve com um array vazio se não houver dados
-                }
-            });
-        } catch (error) {
-            reject(error); // Rejeita a promise se houver um erro
-        }
+        return {
+            ...record,
+            id,
+        };
     });
 }
 
