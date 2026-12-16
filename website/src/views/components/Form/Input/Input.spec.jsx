@@ -22,5 +22,8 @@ describe("Input", () => {
         );
         let component = screen.getByTestId("input-component");
         expect(component).toBeInTheDocument();
+        expect(
+            screen.getByText("*", { selector: ".required-symbol" })
+        ).toBeInTheDocument();
     });
 });

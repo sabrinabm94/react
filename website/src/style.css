@@ -35,7 +35,7 @@ h4 {
 .panel-heading,
 .panel-footer .btn,
 .navbar-default .navbar-toggle,
-.navbar-default .navbar-nav>li>a {
+.navbar-default .navbar-nav>li>a, .navbar-nav>li>span {
     color: #fff;
 }
 
@@ -147,6 +147,10 @@ footer .glyphicon {
     border-top-right-radius: 0px;
     border-bottom-left-radius: 0px;
     border-bottom-right-radius: 0px;
+}
+
+.admin .panel-heading {
+    background-color: #6389aa !important;
 }
 
 .panel-footer {
@@ -266,6 +270,24 @@ select {
 
 label:first-letter {
     text-transform: uppercase;
+}
+
+.required-symbol {
+    color: #dc3545;
+    font-weight: bold;
+    margin-left: 0.2em;
+}
+
+.fake-button {
+    background-color: transparent;
+    border: none;
+}
+
+input:invalid:not(:disabled),
+textarea:invalid:not(:disabled),
+select:invalid:not(:disabled) {
+    border: 1px solid #dc3545;
+    box-shadow: 0 0 0 1px rgba(220, 53, 69, 0.2);
 }
 
 .btn-primary {

@@ -2,26 +2,52 @@ import { useState } from "react";
 
 //components
 import DeleteData from "../../../services/DeleteData/DeleteData";
+import Alert from "../Alert/Alert";
+import ConfirmationModal from "../ConfirmationModal/ConfirmationModal";
 
 function Painel(props) {
-    const [elements, setElements] = useState([]);
-    
-    const handleDeleteData = (id) => {
-        DeleteData(props.collection, id).then(function(response) {
-            setElements(prevElements => prevElements.filter(element => element.id !== id)); //para atualização da página
-        }).catch(function(error) {
-            console.log("handle error: ", error);
-        });
-    }
+    const [isDeleting, setIsDeleting] = useState(false);
+    const [deleteError, setDeleteError] = useState("");
+    const [confirmDelete, setConfirmDelete] = useState(false);
+
+    const handleDeleteData = async () => {
+        setIsDeleting(true);
+        setDeleteError("");
+
+        try {
+            await DeleteData(props.collection, props.dataId);
+            props.onDelete?.(props.dataId);
+            setConfirmDelete(false);
+        } catch (error) {
+            console.error("Could not delete contact:", error);
+            setDeleteError("Não foi possível remover este contato. Tente novamente.");
+        } finally {
+            setIsDeleting(false);
+        }
+    };
 
     return (
         <>
             <div className="panel panel-default text-center" id={props.dataId} data-testid="painel-component">
                 <div className="row">
                     <div className="col-sm-2">
-                        <span className="remove" id="remove" onClick={handleDeleteData}>x</span>
+                        <button
+                            className="remove fake-button"
+                            type="button"
+                            aria-label={`Remover contato ${props.title || ""}`}
+                            disabled={isDeleting}
+                            onClick={() => {
+                                setDeleteError("");
+                                setConfirmDelete(true);
+                            }}
+                        >
+                            x
+                        </button>
                     </div>
                 </div>
+                {deleteError && !confirmDelete && (
+                    <Alert type="danger" message={deleteError} />
+                )}
                 <div className="panel-heading">
                     <h2 className="title">{props.title}</h2>
                 </div>
@@ -37,6 +63,20 @@ function Painel(props) {
                     <h3 className="subtitle">{props.subtitle}</h3>
                 </div>
             </div>
+            {confirmDelete && (
+                <ConfirmationModal
+                    title="Confirmar exclusão"
+                    message={`Deseja realmente excluir o contato ${props.title || ""}?`}
+                    error={deleteError}
+                    confirmLabel="Excluir"
+                    isBusy={isDeleting}
+                    onCancel={() => {
+                        setDeleteError("");
+                        setConfirmDelete(false);
+                    }}
+                    onConfirm={handleDeleteData}
+                />
+            )}
         </>
     );
 }

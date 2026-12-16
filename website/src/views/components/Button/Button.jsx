@@ -1,7 +1,12 @@
-import React from "react";
+import React, { useContext } from "react";
+import FormValidityContext from "../../../contexts/FormValidityContext";
 
 const Button = (props) => {
-    if (!props.disabled || props.disabled === false) {
+    const formIsValid = useContext(FormValidityContext);
+    const isDisabled =
+        Boolean(props.disabled) || (props.type === "submit" && formIsValid === false);
+
+    if (!isDisabled) {
         return (
             <button
                 className={`button btn ${props.className}`}

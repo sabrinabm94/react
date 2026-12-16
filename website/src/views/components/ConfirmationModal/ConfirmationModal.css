@@ -1,0 +1,34 @@
+.confirmation-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.confirmation-modal {
+    width: min(100%, 30rem);
+    padding: 1.5rem;
+    color: #303030;
+    background: #fff;
+    border-radius: 0.35rem;
+    box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.3);
+}
+
+.confirmation-modal h2 {
+    margin-top: 0;
+}
+
+.confirmation-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.confirmation-modal-actions .btn {
+    width: auto;
+    margin: 0;
+}

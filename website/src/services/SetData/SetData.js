@@ -7,7 +7,6 @@ const SetData = async (collection, form) => {
     const newRef = push(databaseRef(db, collection));
     await set(newRef, form);
     form.id = newRef.key;
-    alert("Sucess!");
     return form;
 };
 

@@ -19,7 +19,6 @@ const loadPage = (Page) => (
 const Admin = () => {
     return (
         <div className="admin" id="admin">
-            <h1 className="title">Admin area</h1>
             <Routes>
                 <Route path="company" element={loadPage(Company)} />
                 <Route path="about" element={loadPage(About)} />

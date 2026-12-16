@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Alert from "../Alert/Alert";
+import FormValidityContext from "../../../contexts/FormValidityContext";
 import {
     auth,
     signInWithEmailAndPassword,
@@ -8,89 +9,67 @@ import {
 
 const RegisterOrLoginUser = (props) => {
     const [error, setError] = useState(null);
+    const [isFormValid, setIsFormValid] = useState(false);
+    const formRef = useRef(null);
+
     useEffect(() => {
-        registerOrLoginUser();
+        setIsFormValid(formRef.current?.checkValidity() ?? false);
     }, []);
-    
-    const registerOrLoginUser = () => {
-        const buttonElement = document.querySelector(`#${props.button}`);
 
-        if (buttonElement && buttonElement !== undefined) {
-            buttonElement.addEventListener("click", () => {
-                const formElement = document.querySelector(`#${props.id}`);
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+        const formElement = event.currentTarget;
+        if (!formElement.reportValidity()) return;
 
-                if (formElement) {
-                    let authObject = {
-                        email: null,
-                        password: null,
-                    };
+        const email = formElement.elements.namedItem(props.email)?.value;
+        const password = formElement.elements.namedItem(props.password)?.value;
+        if (!email || !password) {
+            setError("Preencha todos os campos obrigatórios.");
+            return;
+        }
 
-                    const loginEmailElement = formElement.querySelector(
-                        `#${props.email}`
-                    );
-                    const loginPasswordElement = formElement.querySelector(
-                        `#${props.password}`
-                    );
+        if (props.action !== "login") {
+            setError("O cadastro público de usuários não está habilitado.");
+            return;
+        }
 
-                    if (loginEmailElement && loginEmailElement !== undefined) {
-                        authObject.email = loginEmailElement.value;
-                    }
+        setError(null);
+        try {
+            const userCredential = await signInWithEmailAndPassword(
+                auth,
+                email,
+                password
+            );
+            const token = await userCredential.user.getIdTokenResult(true);
+            if (token.claims.admin !== true) {
+                await signOut(auth);
+                setError("Acesso restrito a administradores.");
+                return;
+            }
 
-                    if (
-                        loginPasswordElement &&
-                        loginPasswordElement !== undefined
-                    ) {
-                        authObject.password = loginPasswordElement.value;
-                    }
-
-                    if (
-                        authObject.email &&
-                        authObject.password &&
-                        authObject.email !== "" &&
-                        authObject.password !== ""
-                    ) {
-                        const { action } = props;
-
-                        if (action === "login") {
-                            signInWithEmailAndPassword(
-                                auth,
-                                authObject.email,
-                                authObject.password
-                            )
-                                .then(async (userCredential) => {
-                                    if (!userCredential) return;
-
-                                    const token = await userCredential.user.getIdTokenResult(true);
-                                    if (token.claims.admin !== true) {
-                                        await signOut(auth);
-                                        setError("Acesso restrito a administradores.");
-                                        return;
-                                    }
-
-                                    window.location.href = "/admin/company";
-                                })
-                                .catch((err) => {
-                                    alert(err);
-                                });
-                        }
-                    } else {
-                        let err = "Preencha todos os campos obrigatórios!";
-                        setError(err);
-                    }
-                }
-            });
+            props.onAuthChange?.(true);
+            window.location.href = "/admin/company";
+        } catch (loginError) {
+            console.error("Could not sign in:", loginError);
+            setError("Não foi possível entrar. Verifique suas credenciais e tente novamente.");
         }
     };
 
     return (
-        <form
-            className={props.className}
-            id={props.id}
-            data-testid="register-or-login-user-component"
-        >
-            {props.children}
-            {error && <Alert type="danger" message={error} />}
-        </form>
+        <FormValidityContext.Provider value={isFormValid}>
+            <form
+                ref={formRef}
+                onSubmit={handleSubmit}
+                onInput={(event) => setIsFormValid(event.currentTarget.checkValidity())}
+                onChange={(event) => setIsFormValid(event.currentTarget.checkValidity())}
+                className={props.className}
+                id={props.id}
+                data-testid="register-or-login-user-component"
+            >
+                {props.children}
+                {error && <Alert type="danger" message={error} />}
+            </form>
+        </FormValidityContext.Provider>
     );
 };
 

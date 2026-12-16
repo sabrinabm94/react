@@ -67,15 +67,18 @@ function Contact(props) {
                                     name="name"
                                     placeholder="name"
                                     required={true}
+                                    minLength={2}
+                                    maxLength={100}
                                 />
                             </div>
                             <div className="col-sm-6">
                                 <Input
-                                    type="text"
+                                    type="email"
                                     className="email"
                                     name="email"
                                     placeholder="email"
                                     required={true}
+                                    maxLength={254}
                                 />
                             </div>
                             <div className="col-sm-12">
@@ -84,6 +87,8 @@ function Contact(props) {
                                     name="comment"
                                     placeholder="comment"
                                     required={true}
+                                    minLength={10}
+                                    maxLength={2000}
                                 />
                                 <Button
                                     type="submit"

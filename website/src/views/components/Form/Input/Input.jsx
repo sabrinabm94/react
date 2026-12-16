@@ -1,37 +1,39 @@
 import React from "react";
 
 const Input = (props) => {
-    if (props.name) {
-        //TODO: converter para pattern de composição
-        return (
-            <div className="form-group">
-                <label htmlFor={props.name}>{props.name}</label>
-                <input
-                    type={props.type}
-                    className={props.className}
-                    name={props.name}
-                    id={props.id}
-                    placeholder={props.placeholder}
-                    required={props.required}
-                    data-testid="input-component"
-                />
-            </div>
-        );
-    } else {
-        return (
-            <div className="form-group">
-                <input
-                    type={props.type}
-                    className={props.className}
-                    name={props.name}
-                    id={props.id}
-                    placeholder={props.placeholder}
-                    required={props.required}
-                    data-testid="input-component"
-                />
-            </div>
-        );
-    }
+    const label = props.label || props.placeholder || props.name;
+    const id = props.id || props.name || label;
+
+    return (
+        <div className="form-group">
+            {label && (
+                <label htmlFor={id}>
+                    {label}
+                    {props.required && (
+                        <span className="required-symbol" aria-hidden="true">
+                            *
+                        </span>
+                    )}
+                </label>
+            )}
+            <input
+                type={props.type}
+                className={props.className}
+                name={props.name}
+                id={id}
+                placeholder={props.placeholder}
+                required={props.required}
+                minLength={props.minLength}
+                maxLength={props.maxLength}
+                min={props.min}
+                max={props.max}
+                pattern={props.pattern}
+                title={props.title}
+                autoComplete={props.autoComplete}
+                data-testid="input-component"
+            />
+        </div>
+    );
 };
 
 export default Input;

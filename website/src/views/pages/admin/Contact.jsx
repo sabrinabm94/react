@@ -18,17 +18,23 @@ class About extends Component {
                 className="container-fluid text-center bg-grey"
             >
                 <section className="section admin-contact">
-                    <h1 className="title">Admin configuration:</h1>
-                    <h2 className="title">Contact</h2>
+                    <h1 className="title">Contact</h1>
                     <ShowData collection="contactElements" registerTitleInList="address" />
                     <h2 className="subtitle">New register</h2>
-                    <Form collection="contactElements" className="form">
+                    <Form
+                        collection="contactElements"
+                        className="form"
+                        confirmBeforeSubmit
+                    >
                         <div className="row">
                             <div className="col-6 col-sm-6">
                                 <Textarea
                                     className="input"
                                     name="content"
                                     placeholder="Description"
+                                    required={true}
+                                    minLength={10}
+                                    maxLength={1000}
                                 />
                             </div>
                             <div className="col-6 col-sm-6">
@@ -37,22 +43,30 @@ class About extends Component {
                                     className="input"
                                     name="address"
                                     placeholder="Address"
+                                    required={true}
+                                    minLength={2}
+                                    maxLength={200}
                                 />
                             </div>
                             <div className="col-6 col-sm-6">
                                 <Input
-                                    type="text"
+                                    type="tel"
                                     className="input"
                                     name="phone"
                                     placeholder="Phone"
+                                    required={true}
+                                    pattern="(?=.*[0-9])[0-9+(). -]{7,25}"
+                                    title="Informe um telefone com pelo menos 7 dígitos."
                                 />
                             </div>
                             <div className="col-6 col-sm-6">
                                 <Input
-                                    type="text"
+                                    type="email"
                                     className="input"
                                     name="email"
                                     placeholder="Email"
+                                    required={true}
+                                    maxLength={254}
                                 />
                             </div>
                             <div className="col-6 col-sm-6">
@@ -61,6 +75,7 @@ class About extends Component {
                                     className="file"
                                     name="file"
                                     placeholder="File"
+                                    accept="image/*"
                                 />
                             </div>
                             <div className="col-12 col-sm-12">

@@ -17,11 +17,14 @@ class Portfolio extends Component {
             className="container-fluid text-center bg-grey"
         >
             <section className="section admin-portfolio">
-                <h1 className="title">Admin configuration:</h1>
-                <h2 className="title">Portfolio</h2>
+                <h1 className="title">Portfolio</h1>
                 <ShowData collection="portfolioElements" registerTitleInList="title" />
                 <h2 className="subtitle">New register</h2>
-                    <Form collection="portfolioElements" className="form">
+                    <Form
+                        collection="portfolioElements"
+                        className="form"
+                        confirmBeforeSubmit
+                    >
                         <div className="row">
                             <div className="col-4 col-sm-4 col-md-4 col-lg-4">
                                 <Input
@@ -29,6 +32,9 @@ class Portfolio extends Component {
                                     className="input"
                                     name="title"
                                     placeholder="Title"
+                                    required={true}
+                                    minLength={2}
+                                    maxLength={100}
                                 />
                             </div>
                             <div className="col-4 col-sm-4 col-md-4 col-lg-4">
@@ -37,6 +43,9 @@ class Portfolio extends Component {
                                     className="input"
                                     name="subtitle"
                                     placeholder="Subtitle"
+                                    required={true}
+                                    minLength={2}
+                                    maxLength={300}
                                 />
                             </div>
                             <div className="col-4 col-sm-4 col-md-4 col-lg-4">
@@ -45,6 +54,8 @@ class Portfolio extends Component {
                                     className="file"
                                     name="file"
                                     placeholder="File"
+                                    accept="image/*"
+                                    required={true}
                                 />
                             </div>
                             <div className="col-12 col-sm-12 col-md-12 col-lg-12">

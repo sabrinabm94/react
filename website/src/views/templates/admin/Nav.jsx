@@ -21,7 +21,7 @@ const Nav = () => {
             <div className="navbar-collapse" id="navbarNavDropdown">
                 <ul className="navbar-nav">
                     <li className="nav-item">
-                        <a>Admin menu:</a>
+                        <span>Admin menu:</span>
                     </li>
                     <li className="nav-item active">
                         <Link to="/admin/company">

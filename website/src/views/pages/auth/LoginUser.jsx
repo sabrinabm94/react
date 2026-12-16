@@ -25,21 +25,26 @@ const LoginUser = ({ onAuthChange }) => {
                     <div className="row">
                         <div className="col-12 col-sm-12">
                             <Input
-                                type="text"
+                                type="email"
                                 className="input"
                                 id="email"
                                 name="email"
                                 placeholder="Email"
+                                required={true}
+                                autoComplete="username"
                             />
                             <Input
-                                type="text"
+                                type="password"
                                 className="input"
                                 id="password"
                                 name="password"
                                 placeholder="Password"
+                                required={true}
+                                minLength={6}
+                                autoComplete="current-password"
                             />
                             <Button
-                                type="button"
+                                type="submit"
                                 className="btn-primary loginButton"
                                 id="loginButton"
                                 text="Login"

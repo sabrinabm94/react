@@ -1,5 +1,5 @@
 import React, { lazy, Suspense } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 
 // Páginas
 import About from "./About";
@@ -16,9 +16,11 @@ const AdminRoute = lazy(() => import("./admin/AdminRoute"));
 const LoginUser = lazy(() => import("./auth/LoginUser"));
 
 const Pages = ({ onAuthChange }) => {
+    const location = useLocation();
+
     return (
         <div className="pages">
-            <PageHeader />
+            {!location.pathname.startsWith("/admin") && <PageHeader />}
             <Routes>
                 <Route path="/" element={<About />} />
                 <Route path="/login" element={

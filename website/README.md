@@ -68,6 +68,19 @@ O arquivo `.env.local` é ignorado pelo Git; mantenha nele somente a configuraç
 >
 > Proteja os dados com Firebase Security Rules e controle administrativo no servidor. As escritas administrativas deste projeto exigem o Custom Claim `admin: true`. Não confie apenas nas rotas ou na interface do React para autorização.
 
+### Conceder acesso administrativo
+
+Crie primeiro a conta em **Firebase Console → Authentication → Users** e copie o UID. O script abaixo lê o ID do projeto de `.env.local`; a credencial do Admin SDK deve ser fornecida separadamente e nunca armazenada em variáveis `VITE_*`.
+
+No PowerShell, configure uma credencial de servidor autorizada (ou ADC) e passe o UID:
+
+```powershell
+$env:GOOGLE_APPLICATION_CREDENTIALS = "C:\caminho-seguro\firebase-admin.json"
+npm run admin:grant -- UID_DO_USUARIO
+```
+
+Após sucesso, o usuário deve sair e entrar novamente para atualizar o token. Guarde a chave de serviço fora do repositório e revogue-a quando não for mais necessária.
+
 ### Ambiente de desenvolvimento
 
 ```bash

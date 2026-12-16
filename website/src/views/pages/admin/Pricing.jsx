@@ -17,11 +17,14 @@ class Pricing extends Component {
             className="container-fluid text-center bg-grey"
         >
             <section className="section admin-pricing">
-                <h1 className="title">Admin configuration:</h1>
-                <h2 className="title">Pricing</h2>
+                <h1 className="title">Pricing</h1>
                 <ShowData collection="pricingElements" registerTitleInList="title" />
                 <h2 className="subtitle">New register</h2>
-                    <Form collection="pricingElements" className="form">
+                    <Form
+                        collection="pricingElements"
+                        className="form"
+                        confirmBeforeSubmit
+                    >
                         <div className="row">
                             <div className="col-6 col-sm-6">
                                 <Input
@@ -29,6 +32,9 @@ class Pricing extends Component {
                                     className="input"
                                     name="title"
                                     placeholder="Title"
+                                    required={true}
+                                    minLength={2}
+                                    maxLength={100}
                                 />
                             </div>
                             <div className="col-6 col-sm-6">
@@ -36,6 +42,9 @@ class Pricing extends Component {
                                     className="input"
                                     name="content"
                                     placeholder="Content"
+                                    required={true}
+                                    minLength={2}
+                                    maxLength={2000}
                                 />
                             </div>
                             <div className="col-6 col-sm-6">
@@ -44,6 +53,9 @@ class Pricing extends Component {
                                     className="input"
                                     name="subtitle"
                                     placeholder="Subtitle"
+                                    required={true}
+                                    minLength={2}
+                                    maxLength={100}
                                 />
                             </div>
                             <div className="col-6 col-sm-6">
@@ -52,6 +64,10 @@ class Pricing extends Component {
                                     className="input"
                                     name="link"
                                     placeholder="Link"
+                                    required={true}
+                                    pattern="(/.*|https?://.+)"
+                                    title="Informe um caminho começando com / ou uma URL http(s)."
+                                    maxLength={500}
                                 />
                             </div>
                             <div className="col-12 col-sm-12">

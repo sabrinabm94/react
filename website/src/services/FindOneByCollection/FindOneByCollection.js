@@ -1,14 +1,9 @@
 import FindAllByCollection from "../../services/FindAllByCollection/FindAllByCollection";
 
 function FindOneByCollection(collection) {
-    return FindAllByCollection(collection)
-        .then(elements => {
-            return elements[elements.length - 1]
-        })
-        .catch((error) => {
-            console.error(error);
-            throw new Error("Error: ", error);
-        });
+    return FindAllByCollection(collection).then((elements) =>
+        elements[elements.length - 1] || null
+    );
 }
 
 // Async: FindLastOneByCollection

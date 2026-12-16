@@ -16,11 +16,14 @@ class Portfolio extends Component {
             className="container-fluid text-center bg-grey"
         >
             <section className="section admin-costumers">
-                <h1 className="title">Admin configuration:</h1>
-                <h2 className="title">Costumers</h2>
+                <h1 className="title">Customers</h1>
                 <ShowData collection="costumersElements" registerTitleInList="title" />
                 <h2 className="subtitle">New register</h2>
-                    <Form collection="costumersElements" className="form">
+                    <Form
+                        collection="costumersElements"
+                        className="form"
+                        confirmBeforeSubmit
+                    >
                         <div className="row">
                             <div className="col-6 col-sm-6 col-md-6 col-lg-6">
                                 <Input
@@ -28,6 +31,9 @@ class Portfolio extends Component {
                                     className="input"
                                     name="title"
                                     placeholder="title"
+                                    required={true}
+                                    minLength={2}
+                                    maxLength={100}
                                 />
                             </div>
                             <div className="col-6 col-sm-6 col-md-6 col-lg-6">
@@ -36,6 +42,9 @@ class Portfolio extends Component {
                                     className="input"
                                     name="subtitle"
                                     placeholder="subtitle"
+                                    required={true}
+                                    minLength={2}
+                                    maxLength={300}
                                 />
                             </div>
                             <div className="col-12 col-sm-12 col-md-12 col-lg-12">

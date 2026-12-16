@@ -8,23 +8,9 @@ import FindAllByCollection from "../../../services/FindAllByCollection/FindAllBy
 
 function ClientsContact(props) {
     const [elements, setElements] = useState([]);
-    const [text, setText] = useState("");
-
-    const handleGetData = (data) => {
-        if (data && data !== null && data !== undefined && data !== "") {
-            setElements(data);
-        }
-    };
-
-    const handleBreaklines = (data) => {
-        if (data && data !== null && data !== undefined && data !== "") {
-            setText(data);
-        }
-    };
-
     useEffect(() => {
         FindAllByCollection("clientsContactElements").then((elementArray) => {
-            handleGetData(elementArray);
+            setElements(elementArray);
         });
     }, []);
 
@@ -33,10 +19,7 @@ function ClientsContact(props) {
             id="clients-contact"
             className="clients-contact container-fluid bg-grey"
         >
-            <h1 className="title">Admin configuration:</h1>
-            <h2 className="title">Clientes Contact</h2>
-
-            <h2 className="text-center">CLIENTS CONTACT LIST</h2>
+            <h1 className="title">Contact submissions</h1>
             <div className="row">
                 <>
                     {elements.map((data, key) => {
@@ -48,6 +31,11 @@ function ClientsContact(props) {
                                     title={data.name}
                                     subtitle={data.email}
                                     content={data.comment}
+                                    onDelete={(id) => {
+                                        setElements((currentElements) =>
+                                            currentElements.filter((element) => element.id !== id)
+                                        );
+                                    }}
                                 />
                             </div>
                         );

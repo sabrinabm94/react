@@ -16,11 +16,14 @@ class Service extends Component {
             className="container-fluid text-center bg-grey"
         >
             <section className="section admin-services">
-                <h1 className="title">Admin configuration:</h1>
-                <h2 className="title">Services</h2>
+                <h1 className="title">Services</h1>
                 <ShowData collection="servicesElements" registerTitleInList="title" />
                 <h2 className="subtitle">New register</h2>
-                    <Form collection="servicesElements" className="form">
+                    <Form
+                        collection="servicesElements"
+                        className="form"
+                        confirmBeforeSubmit
+                    >
                         <div className="row">
                             <div className="col-6 col-sm-6">
                                 <Input
@@ -28,6 +31,9 @@ class Service extends Component {
                                     className="input"
                                     name="title"
                                     placeholder="Title"
+                                    required={true}
+                                    minLength={2}
+                                    maxLength={100}
                                 />
                             </div>
                             <div className="col-6 col-sm-6">
@@ -36,6 +42,9 @@ class Service extends Component {
                                     className="input"
                                     name="subtitle"
                                     placeholder="Subtitle"
+                                    required={true}
+                                    minLength={2}
+                                    maxLength={200}
                                 />
                             </div>
                             <div className="col-6 col-sm-6">
@@ -45,6 +54,9 @@ class Service extends Component {
                                     className="input"
                                     name="icon"
                                     placeholder="Icon"
+                                    required={true}
+                                    minLength={2}
+                                    maxLength={40}
                                 />
                             </div>
                             <div className="col-12 col-sm-12">

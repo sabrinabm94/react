@@ -4,9 +4,13 @@ import Button from "../../components/Button/Button";
 import DeleteData from "../../../services/DeleteData/DeleteData";
 import FindAllByCollection from "../../../services/FindAllByCollection/FindAllByCollection";
 import Alert from "../../components/Alert/Alert";
+import ConfirmationModal from "../../components/ConfirmationModal/ConfirmationModal";
 
 function ShowData({ collection, registerTitleInList }) {
     const [elements, setElements] = useState([]);
+    const [pendingDelete, setPendingDelete] = useState(null);
+    const [isDeleting, setIsDeleting] = useState(false);
+    const [deleteError, setDeleteError] = useState("");
 
     // Função para buscar dados
     const handleGetData = () => {
@@ -24,17 +28,23 @@ function ShowData({ collection, registerTitleInList }) {
     };
 
     // Função para deletar dados
-    const handleDeleteData = (id) => {
-        return new Promise((resolve, reject) => {
-            DeleteData(collection, id)
-                .then(() => {
-                    setElements(prevElements => prevElements.filter(element => element.id !== id)); //atualização de estado para novos elementos existentes atualizando a tela automaticamente
-                    resolve();
-                })
-                .catch(error => {
-                    reject(error);
-                });
-        });
+    const handleDeleteData = async () => {
+        if (!pendingDelete) return;
+
+        setIsDeleting(true);
+        setDeleteError("");
+        try {
+            await DeleteData(collection, pendingDelete.id);
+            setElements((currentElements) =>
+                currentElements.filter((element) => element.id !== pendingDelete.id)
+            );
+            setPendingDelete(null);
+        } catch (error) {
+            console.error("Could not delete admin record:", error);
+            setDeleteError("Não foi possível excluir o registro. Tente novamente.");
+        } finally {
+            setIsDeleting(false);
+        }
     };
 
     useEffect(() => {
@@ -58,7 +68,10 @@ function ShowData({ collection, registerTitleInList }) {
                                     <p>{element[registerTitleInList]}</p>
                                     <Button
                                         className="btn-danger"
-                                        onClick={() => handleDeleteData(element.id)}
+                                        onClick={() => {
+                                            setDeleteError("");
+                                            setPendingDelete(element);
+                                        }}
                                     >
                                         x
                                     </Button>
@@ -69,8 +82,22 @@ function ShowData({ collection, registerTitleInList }) {
                         )}
                     </>
                 </Dropdown>
-                <Alert />
+                {deleteError && <Alert type="danger" message={deleteError} />}
             </section>
+            {pendingDelete && (
+                <ConfirmationModal
+                    title="Confirmar exclusão"
+                    message={`Deseja realmente excluir "${pendingDelete[registerTitleInList]}"?`}
+                    error={deleteError}
+                    confirmLabel="Excluir"
+                    isBusy={isDeleting}
+                    onCancel={() => {
+                        setDeleteError("");
+                        setPendingDelete(null);
+                    }}
+                    onConfirm={handleDeleteData}
+                />
+            )}
         </div>
     );
 }

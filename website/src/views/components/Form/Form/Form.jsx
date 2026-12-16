@@ -1,92 +1,122 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ref, storage, uploadBytes, getDownloadURL } from "../../../../firebase-storage";
 import SetData from "../../../../services/SetData/SetData";
+import Alert from "../../Alert/Alert";
+import ConfirmationModal from "../../ConfirmationModal/ConfirmationModal";
+import FormValidityContext from "../../../../contexts/FormValidityContext";
 
-function Form({ collection, className, children }) {
-    const [elements, setElements] = useState([]);
+function Form({
+    collection,
+    className,
+    children,
+    confirmBeforeSubmit = false,
+}) {
+    const formRef = useRef(null);
+    const [isFormValid, setIsFormValid] = useState(false);
+    const [pendingForm, setPendingForm] = useState(null);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [error, setError] = useState("");
+    const [success, setSuccess] = useState("");
+
+    useEffect(() => {
+        setIsFormValid(formRef.current?.checkValidity() ?? false);
+    }, []);
 
     const sendData = (event) => {
-        event.preventDefault(); // Evita o envio padrão do formulário
+        event.preventDefault();
 
-        if (!collection) return;
+        if (!collection || !event.currentTarget.reportValidity()) return;
 
         const form = {};
-        const formElements = event.target.elements; // Acessa os elementos do formulário corretamente
+        const formElements = event.currentTarget.elements;
 
         for (let element of formElements) {
-            if (element && element.name) {
-                if (element.type === "file" && element.files.length > 0) {
-                    form[element.name] = element.files[0]; // Guarda o arquivo (apenas o primeiro)
+            if (element?.name && !element.disabled) {
+                if (element.type === "file" && element.files?.length > 0) {
+                    form[element.name] = element.files[0];
                 } else {
-                    form[element.name] = element.value; // Guarda o valor dos campos de texto
+                    form[element.name] = element.value;
                 }
             }
         }
 
-        handleDataSubmission(collection, form, event)
-            .catch(error => {
-                console.error("Error in sendData:", error);
-            });
+        formRef.current = event.currentTarget;
+        setError("");
+        setSuccess("");
+        if (confirmBeforeSubmit) {
+            setPendingForm(form);
+        } else {
+            saveForm(form);
+        }
     };
 
-    const handleDataSubmission = (collection, form, event) => {
-        return new Promise((resolve, reject) => {
-            if (form.file) {
-                handleFileUpload(collection, form)
-                    .then(() => handleSetData(collection, form, event))
-                    .then(resolve)
-                    .catch(reject);
-            } else {
-                handleSetData(collection, form, event)
-                    .then(resolve)
-                    .catch(reject);
-            }
-        });
-    };
+    const saveForm = async (form) => {
+        setIsSubmitting(true);
+        setError("");
 
-    const handleFileUpload = (collection, form) => {
-        return new Promise((resolve, reject) => {
+        try {
             if (form.file) {
                 const file = form.file;
                 const fileRef = ref(storage, `${collection}/${file.name}`);
-
-                uploadBytes(fileRef, file)
-                    .then(() => getDownloadURL(fileRef))
-                    .then(url => {
-                        form.fileUrl = url; // Guarda apenas a URL do arquivo
-                        delete form.file; // Remove o campo file do objeto form
-                        resolve();
-                    })
-                    .catch(reject);
-            } else {
-                resolve(); // Caso não haja arquivo, apenas resolve
+                await uploadBytes(fileRef, file);
+                form.fileUrl = await getDownloadURL(fileRef);
+                delete form.file;
             }
-        });
+
+            await SetData(collection, form);
+            formRef.current?.reset();
+            setIsFormValid(formRef.current?.checkValidity() ?? false);
+            setPendingForm(null);
+            setSuccess("Informações cadastradas com sucesso.");
+        } catch (submitError) {
+            console.error("Error saving form data:", submitError);
+            setError("Não foi possível salvar as informações. Tente novamente.");
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
-    const handleSetData = (collection, form, event) => {
-        return new Promise((resolve, reject) => {
-            SetData(collection, form)
-                .then(response => {
-                    // Atualiza os elementos com o ID e os novos dados
-                    setElements(prevElements => [...prevElements, { id: response, ...form }]);
-                    event.target.reset(); // Limpa o formulário após o envio bem-sucedido
-                    resolve(response);
-                })
-                .catch(reject);
-        });
+    const handleConfirmSubmission = async () => {
+        if (!pendingForm) return;
+        await saveForm(pendingForm);
     };
 
-    //TODO: converter para pattern de composição
     return (
-        <form
-            onSubmit={sendData}
-            className={className}
-            id={className}
-            data-testid="form-component"
-        >
-            {children}
-        </form>
+        <FormValidityContext.Provider value={isFormValid && !isSubmitting}>
+            <>
+                <form
+                    ref={formRef}
+                    onSubmit={sendData}
+                    onInput={(event) => setIsFormValid(event.currentTarget.checkValidity())}
+                    onChange={(event) => setIsFormValid(event.currentTarget.checkValidity())}
+                    className={className}
+                    id={className}
+                    data-testid="form-component"
+                >
+                    {children}
+                </form>
+                {error && !pendingForm && (
+                    <Alert type="danger" message={error} />
+                )}
+                {success && <Alert type="success" message={success} />}
+                {pendingForm && (
+                    <ConfirmationModal
+                        title="Confirmar cadastro"
+                        message="Deseja salvar estas informações?"
+                        error={error}
+                        confirmLabel="Salvar"
+                        isBusy={isSubmitting}
+                        onCancel={() => {
+                            if (!isSubmitting) {
+                                setError("");
+                                setPendingForm(null);
+                            }
+                        }}
+                        onConfirm={handleConfirmSubmission}
+                    />
+                )}
+            </>
+        </FormValidityContext.Provider>
     );
 }
 

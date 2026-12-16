@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 
 //components
 import Input from "../../components/Form/Input/Input";
@@ -6,10 +6,7 @@ import Textarea from "../../components/Form/Textarea/Textarea";
 import Button from "../../components/Button/Button";
 import Form from "../../components/Form/Form/Form";
 
-//services
-import FindOneByCollection from "../../../services/FindOneByCollection/FindOneByCollection";
-
-function About(props) {
+function About() {
     const icons = [
         "asterisk",
         "plus",
@@ -270,30 +267,19 @@ function About(props) {
         "menu-up",
     ];
 
-    const [elements, setElements] = useState([]);
-
-    const handleGetData = (data) => {
-        if (data && data !== null && data !== undefined && data !== "") {
-            setElements(data);
-        }
-    };
-
-    useEffect(() => {
-        FindOneByCollection("aboutElements").then((elementArray) => {
-            handleGetData(elementArray);
-        });
-    }, []);
-
     return (
         <div
             id="admin-about"
             className="container-fluid text-center bg-grey"
         >
             <section className="section admin-about">
-                <h1 className="title">Admin configuration:</h1>
-                <h2 className="title">Company</h2>
+                <h1 className="title">About</h1>
                 <h2 className="subtitle">New register</h2>
-                <Form collection="aboutElements" className="form">
+                <Form
+                    collection="aboutElements"
+                    className="form"
+                    confirmBeforeSubmit
+                >
                     <div className="row">
                         <div className="col-6 col-sm-6">
                             <Input
@@ -301,6 +287,9 @@ function About(props) {
                                 className="input"
                                 name="title"
                                 placeholder="Title"
+                                required={true}
+                                minLength={2}
+                                maxLength={100}
                             />
                         </div>
                         <div className="col-6 col-sm-6">
@@ -308,31 +297,40 @@ function About(props) {
                                 className="input"
                                 name="content"
                                 placeholder="Content"
+                                required={true}
+                                minLength={10}
+                                maxLength={2000}
                             />
                         </div>
                         <div className="col-6 col-sm-6">
+                            <label htmlFor="icon">
+                                Icon
+                                <span
+                                    className="required-symbol"
+                                    aria-hidden="true"
+                                >
+                                    *
+                                </span>
+                            </label>
                             <select
                                 className="select"
-                                aria-labelledby="select"
+                                id="icon"
                                 name="icon"
+                                required
+                                defaultValue=""
                             >
-                                <>
-                                    {this.icons !== null &&
-                                        this.icons !== undefined &&
-                                        this.icons.length > 0 &&
-                                        this.icons.map((data, key) => {
-                                            return (
-                                                <option
-                                                    value={data}
-                                                    className="dropdown-item"
-                                                    key={key}
-                                                    id={key}
-                                                >
-                                                    {data}
-                                                </option>
-                                            );
-                                        })}
-                                </>
+                                <option value="" disabled>
+                                    Select an icon
+                                </option>
+                                {icons.map((icon) => (
+                                    <option
+                                        value={icon}
+                                        className="dropdown-item"
+                                        key={icon}
+                                    >
+                                        {icon}
+                                    </option>
+                                ))}
                             </select>
                         </div>
                         <div className="col-12 col-sm-12">
