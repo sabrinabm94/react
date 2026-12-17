@@ -1,10 +1,10 @@
 import React from "react";
-import Glyphicon from "../../components/Glyphicon/Glyphicon";
+import Glyphicon from "../components/Glyphicon/Glyphicon";
 
-const Footer = (props) => {
+const Footer = () => {
     return (
-        <footer id="footer" class="footer container-fluid">
-            <a className="title" href="#search" title="Go Top">
+        <footer id="footer" className="footer container-fluid">
+            <a className="title" href="#header" aria-label="Back to top">
                 <Glyphicon name="chevron-up" />
             </a>
         </footer>

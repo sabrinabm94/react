@@ -19,7 +19,7 @@ const Pages = ({ onAuthChange }) => {
     const location = useLocation();
 
     return (
-        <div className="pages">
+        <>
             {!location.pathname.startsWith("/admin") && <PageHeader />}
             <Routes>
                 <Route path="/" element={<About />} />
@@ -40,7 +40,7 @@ const Pages = ({ onAuthChange }) => {
                 } />
                 <Route path="*" element={<NotFound />} />
             </Routes>
-        </div>
+        </>
     );
 };
 

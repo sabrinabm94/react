@@ -1,26 +1,19 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
+import "./Navigation.css";
 
 //components
-import Button from "../components/Button/Button";
 import Picture from "../components/Picture/Picture";
 
 //services
 import FindAllByCollection from "../../services/FindAllByCollection/FindAllByCollection";
 
-function Nav(props) {
+function Nav() {
     const [elements, setElements] = useState([]);
-    const [text, setText] = useState("");
 
     const handleGetData = (data) => {
         if (data && data !== null && data !== undefined && data !== "") {
             setElements(data);
-        }
-    };
-
-    const handleBreaklines = (data) => {
-        if (data && data !== null && data !== undefined && data !== "") {
-            setText(data);
         }
     };
 
@@ -31,50 +24,57 @@ function Nav(props) {
     }, []);
 
     return (
-        <nav className="navbar navbar-default navbar-fixed-top" id="nav">
+        <nav
+            className="navbar navbar-default navbar-fixed-top"
+            id="nav"
+            aria-label="Primary navigation"
+        >
             <div className="container">
                 <div className="navbar-header">
-                    <Button
+                    <button
                         type="button"
-                        className="navbar-toggle"
-                        dataToggle="collapse"
-                        dataTarget="#myNavbar"
+                        className="navbar-toggle collapsed"
+                        data-toggle="collapse"
+                        data-target="#myNavbar"
+                        aria-label="Toggle navigation"
+                        aria-controls="myNavbar"
+                        aria-expanded="false"
                     >
-                        <span className="icon-bar"></span>
-                        <span className="icon-bar"></span>
-                        <span className="icon-bar"></span>
-                    </Button>
+                        <span className="icon-bar" aria-hidden="true"></span>
+                        <span className="icon-bar" aria-hidden="true"></span>
+                        <span className="icon-bar" aria-hidden="true"></span>
+                    </button>
 
-                    <a className="navbar-brand" href="/">
+                    <Link className="navbar-brand" to="/">
                         <Picture
                             className="picture logo"
-                            alt="company logo"
-                            url={elements.file}
+                            alt="Company logo"
+                            url={elements.imageUrl}
                         />
-                    </a>
+                    </Link>
                 </div>
                 <div className="collapse navbar-collapse" id="myNavbar">
                     <ul className="nav navbar-nav navbar-right">
                         <li>
-                            <Link to="/about/">ABOUT</Link>
+                            <NavLink to="/about/">ABOUT</NavLink>
                         </li>
                         <li>
-                            <Link to="/services/">SERVICES</Link>
+                            <NavLink to="/services/">SERVICES</NavLink>
                         </li>
                         <li>
-                            <Link to="/portfolio/">PORTFOLIO</Link>
+                            <NavLink to="/portfolio/">PORTFOLIO</NavLink>
                         </li>
                         <li>
-                            <Link to="/costumers/">COSTUMERS</Link>
+                            <NavLink to="/costumers/">COSTUMERS</NavLink>
                         </li>
                         <li>
-                            <Link to="/pricing/">PRICING</Link>
+                            <NavLink to="/pricing/">PRICING</NavLink>
                         </li>
                         <li>
-                            <Link to="/contact/">CONTACT</Link>
+                            <NavLink to="/contact/">CONTACT</NavLink>
                         </li>
                         <li>
-                            <Link to="/login/">LOGIN</Link>
+                            <NavLink to="/login/">LOGIN</NavLink>
                         </li>
                     </ul>
                 </div>

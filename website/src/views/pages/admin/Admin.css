@@ -1,0 +1,44 @@
+.app-admin .panel {
+    border-color: var(--admin-color);
+}
+
+.app-admin .panel-heading {
+    background-color: var(--admin-color) !important;
+}
+
+.app-admin .panel-footer .btn:hover {
+    border-color: var(--admin-color);
+    color: var(--admin-color);
+}
+
+.app-admin .logo-small,
+.app-admin .logo,
+.app-admin .carousel-control.right,
+.app-admin .carousel-control.left,
+.app-admin .panel-footer .btn:hover,
+.app-admin .main-header .navbar-nav li a:hover,
+.app-admin .main-header .navbar-nav li.active a,
+.app-admin .navbar-nav li a:hover,
+.app-admin .navbar-nav li a.active,
+.app-admin .navbar-nav li.active a,
+.app-admin footer .glyphicon {
+    color: var(--admin-color);
+}
+
+.app-admin .header-admin .navbar {
+    background-color: var(--admin-color);
+}
+
+.app-admin .header-admin .navbar-collapse {
+    background-color: #ccc;
+    padding: 15px;
+}
+
+.app-admin .header-admin .navbar-nav > li > a:hover,
+.app-admin .header-admin .navbar-nav > li > a.active {
+    color: var(--admin-color);
+}
+
+.app-admin .header-admin .logout-button {
+    color: darkred;
+}

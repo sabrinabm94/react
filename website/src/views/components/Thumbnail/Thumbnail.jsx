@@ -1,36 +1,24 @@
-import React, { useState } from "react";
+import React from "react";
 import Text from "../Text/Text";
 import Picture from "../Picture/Picture";
+import "./Thumbnail.css";
 
 const Thumbnail = (props) => {
-    const [text, setText] = useState("");
-
-    const handleBreaklines = (data) => {
-        if (data && data !== null && data !== undefined && data !== "") {
-            setText(data);
-        }
-    };
-
-    let style = {
-        backgroundImage: `url(${props.url})`,
-    };
-
     return (
-        <div className="thumbnail" data-testid="thumbnail-component">
+        <article className="thumbnail" data-testid="thumbnail-component">
             <Picture
                 className="picture"
                 alt={`Image of ${props.title}`}
-                style={style}
+                url={props.url}
             />
-            <h2 className="title">
+            <h3 className="title">
                 <strong>{props.title}</strong>
-            </h2>
+            </h3>
             <Text
                 className="subtitle"
                 text={props.subtitle}
-                parentCallback={handleBreaklines}
             />
-        </div>
+        </article>
     );
 };
 

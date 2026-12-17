@@ -14,11 +14,11 @@ const Card = (props) => {
     };
 
     return (
-        <div className="card" data-testid="card-component">
+        <article className="card" data-testid="card-component">
             <Glyphicon name={props.iconName} />
-            <h2 className="title">{props.title}</h2>
+            <h3 className="title">{props.title}</h3>
             <Text className="subtitle" text={props.subtitle} parentCallback={handleBreaklines} />
-        </div>
+        </article>
     );
 };
 

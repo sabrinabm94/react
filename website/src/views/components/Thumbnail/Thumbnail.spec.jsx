@@ -11,7 +11,7 @@ describe("Thumbnail", () => {
     it("Shoud render the component", () => {
         render(
             <Thumbnail
-                url={data.file}
+                url={data.url}
                 title={data.title}
                 subtitle={data.subtitle}
             />

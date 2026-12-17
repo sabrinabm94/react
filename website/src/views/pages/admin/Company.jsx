@@ -2,7 +2,6 @@ import React from "react";
 
 //components
 import Input from "../../components/Form/Input/Input";
-import File from "../../components/Form/File/File";
 import Textarea from "../../components/Form/Textarea/Textarea";
 import Button from "../../components/Button/Button";
 import Form from "../../components/Form/Form/Form";
@@ -45,12 +44,14 @@ function Company() {
                             />
                         </div>
                         <div className="col-6 col-sm-6">
-                            <File
-                                type="file"
-                                className="file"
-                                name="file"
-                                placeholder="Logo"
-                                accept="image/*"
+                            <Input
+                                type="url"
+                                name="imageUrl"
+                                label="Logo image URL"
+                                placeholder="https://example.com/logo.png"
+                                maxLength={2048}
+                                pattern="https://.+"
+                                title="Use a direct HTTPS image URL."
                             />
                         </div>
                         <div className="col-12 col-sm-12">

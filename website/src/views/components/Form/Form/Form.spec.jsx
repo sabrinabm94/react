@@ -7,13 +7,6 @@ import Input from "../Input/Input";
 import Button from "../../Button/Button";
 import SetData from "../../../../services/SetData/SetData";
 
-vi.mock("../../../../firebase-storage", () => ({
-    ref: vi.fn(),
-    storage: {},
-    uploadBytes: vi.fn(),
-    getDownloadURL: vi.fn(),
-}));
-
 vi.mock("../../../../services/SetData/SetData", () => ({
     default: vi.fn(),
 }));
@@ -70,20 +63,33 @@ describe("Form", () => {
         );
 
         const submitButton = screen.getByRole("button", { name: "Save" });
+        const emailInput = screen.getByLabelText(/email/);
         expect(submitButton).toBeDisabled();
+        expect(emailInput).not.toHaveAttribute("data-user-edited");
+        expect(
+            emailInput.matches(
+                'input[data-user-edited="true"]:invalid:not(:disabled)'
+            )
+        ).toBe(false);
 
-        await user.type(screen.getByLabelText(/email/), "not-an-email");
+        await user.type(emailInput, "not-an-email");
         expect(submitButton).toBeDisabled();
+        expect(emailInput).toHaveAttribute("data-user-edited", "true");
+        expect(
+            emailInput.matches(
+                'input[data-user-edited="true"]:invalid:not(:disabled)'
+            )
+        ).toBe(true);
 
-        await user.clear(screen.getByLabelText(/email/));
-        await user.type(screen.getByLabelText(/email/), "user@example.com");
+        await user.clear(emailInput);
+        await user.type(emailInput, "user@example.com");
         await waitFor(() => expect(submitButton).toBeEnabled());
 
         await user.click(submitButton);
         expect(screen.getByRole("dialog")).toBeInTheDocument();
         expect(SetData).not.toHaveBeenCalled();
 
-        await user.click(screen.getByRole("button", { name: "Salvar" }));
+        await user.click(screen.getByRole("button", { name: "Sim" }));
         await waitFor(() => expect(SetData).toHaveBeenCalled());
     });
 
@@ -124,5 +130,26 @@ describe("Form", () => {
 
         await waitFor(() => expect(SetData).toHaveBeenCalled());
         expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+
+    it("saves an external image URL as a string", async () => {
+        const user = userEvent.setup();
+        const imageUrl = "https://images.example.com/project.jpg";
+
+        render(
+            <Form collection="portfolioElements" className="portfolio-form">
+                <Input type="url" name="imageUrl" required={true} />
+                <Button type="submit" text="Save" />
+            </Form>
+        );
+
+        await user.type(screen.getByLabelText(/imageUrl/), imageUrl);
+        await user.click(screen.getByRole("button", { name: "Save" }));
+
+        await waitFor(() =>
+            expect(SetData).toHaveBeenCalledWith("portfolioElements", {
+                imageUrl,
+            })
+        );
     });
 });

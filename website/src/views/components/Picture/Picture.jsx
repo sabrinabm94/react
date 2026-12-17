@@ -1,22 +1,16 @@
-import React from "react";
+import "./Picture.css";
 
 const Picture = (props) => {
-    let style = null;
-    if (props.url) {
-        style = {
-            backgroundImage: `url(${props.url})`,
-        };
-    } else {
-        style = props.style;
-    }
+    if (!props.url) return null;
 
     return (
-        <picture
+        <img
             className={props.className}
-            alt={`Image of ${props.alt}`}
-            style={style}
+            src={props.url}
+            alt={props.alt || ""}
+            style={props.style}
             data-testid="picture-component"
-        ></picture>
+        />
     );
 };
 

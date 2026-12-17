@@ -4,14 +4,13 @@ import PainelSecondary from "./PainelSecondary";
 
 describe("PainelSecondary", () => {
     const collection = "GreatCollection";
-    const data = [
-        {
-            id: 1,
-            title: "A great painel",
-            subtitle: "Great painel to see",
-            content: "Look to this painel"
-        }
-    ];
+    const data = {
+        id: 1,
+        title: "A great painel",
+        subtitle: "Great painel to see",
+        content: "Look to this painel",
+        link: "/signup"
+    };
     it("Shoud render the component", () => {
         render(<PainelSecondary
             collection={collection}
@@ -19,8 +18,11 @@ describe("PainelSecondary", () => {
             title={data.title}
             subtitle={data.subtitle}
             content={data.content}
+            link={data.link}
         />);
         let component = screen.getByTestId("painel-secondary-component");
         expect(component).toBeInTheDocument();
+        expect(component.tagName).toBe("ARTICLE");
+        expect(screen.getByRole("link", { name: "Sign Up" })).toBeInTheDocument();
     });
 });

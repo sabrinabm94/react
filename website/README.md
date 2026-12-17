@@ -6,7 +6,7 @@ Aplicação web construída com **React 18** para apresentar conteúdo de uma em
 
 * 🏢 Páginas de apresentação, serviços, portfólio, clientes, preços e contato
 * 🔥 Conteúdo carregado do **Firebase Realtime Database**
-* 🖼️ Upload e exibição de imagens com **Firebase Storage**
+* 🖼️ Exibição de imagens por URLs HTTPS externas
 * 🔐 Login e área administrativa protegida por autenticação e Custom Claims
 * ⚡ Carregamento sob demanda das páginas administrativas e módulos Firebase
 * ✅ Testes com **Vitest** e **Testing Library**
@@ -56,7 +56,6 @@ VITE_FIREBASE_API_KEY=
 VITE_FIREBASE_AUTH_DOMAIN=
 VITE_FIREBASE_DATABASE_URL=
 VITE_FIREBASE_PROJECT_ID=
-VITE_FIREBASE_STORAGE_BUCKET=
 VITE_FIREBASE_MESSAGING_SENDER_ID=
 VITE_FIREBASE_APP_ID=
 VITE_FIREBASE_MEASUREMENT_ID=
@@ -133,12 +132,12 @@ npm run preview
 npx firebase-tools deploy --only hosting
 ```
 
-### Publicar regras do Realtime Database e Storage
+### Publicar regras do Realtime Database
 
 Revise e teste as regras antes de publicar:
 
 ```bash
-npx firebase-tools deploy --only database,storage
+npx firebase-tools deploy --only database
 ```
 
 Para publicar Hosting e regras juntos:

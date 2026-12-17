@@ -1,10 +1,11 @@
 import React from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { auth, signOut } from "../../../firebase-auth";
+import "../Navigation.css";
 
 const Nav = () => {
     const navigate = useNavigate();
-    const location = useLocation();
+
     const handleLogout = () => {
         signOut(auth)
             .then(() => {
@@ -17,40 +18,45 @@ const Nav = () => {
     };
 
     return (
-        <nav className="navbar navbar-expand-lg navbar-light bg-light" id="nav-admin">
+        <nav
+            className="navbar navbar-expand-lg navbar-light bg-light"
+            id="nav-admin"
+            aria-label="Admin navigation"
+        >
             <div className="navbar-collapse" id="navbarNavDropdown">
                 <ul className="navbar-nav">
                     <li className="nav-item">
                         <span>Admin menu:</span>
                     </li>
-                    <li className="nav-item active">
-                        <Link to="/admin/company">
-                            Company
-                            <span className="sr-only">(current)</span>
-                        </Link>
+                    <li className="nav-item">
+                        <NavLink to="/admin/company">Company</NavLink>
                     </li>
                     <li className="nav-item">
-                        <Link to="/admin/services">Services</Link>
+                        <NavLink to="/admin/services">Services</NavLink>
                     </li>
                     <li className="nav-item">
-                        <Link to="/admin/portfolio">Portfolio</Link>
+                        <NavLink to="/admin/portfolio">Portfolio</NavLink>
                     </li>
                     <li className="nav-item">
-                        <Link to="/admin/costumers">Costumers</Link>
+                        <NavLink to="/admin/costumers">Costumers</NavLink>
                     </li>
                     <li className="nav-item">
-                        <Link to="/admin/pricing">Pricing</Link>
+                        <NavLink to="/admin/pricing">Pricing</NavLink>
                     </li>
                     <li className="nav-item">
-                        <Link to="/admin/contact">Contact</Link>
+                        <NavLink to="/admin/contact">Contact</NavLink>
                     </li>
                     <li className="nav-item">
-                        <Link to="/admin/clientsContact">Clients Contact</Link>
+                        <NavLink to="/admin/clientsContact">Clients Contact</NavLink>
                     </li>
-                    <li className="nav-item loggout" id="loggout">
-                        <Link to="/admin/login" onClick={handleLogout}>
+                    <li className="nav-item logout-item">
+                        <button
+                            type="button"
+                            className="logout-button fake-button"
+                            onClick={handleLogout}
+                        >
                             Logout
-                        </Link>
+                        </button>
                     </li>
                 </ul>
             </div>

@@ -3,7 +3,6 @@ import React, { Component } from "react";
 //components
 import Input from "../../components/Form/Input/Input";
 import Button from "../../components/Button/Button";
-import File from "../../components/Form/File/File";
 import Form from "../../components/Form/Form/Form";
 
 //templates
@@ -49,12 +48,14 @@ class Portfolio extends Component {
                                 />
                             </div>
                             <div className="col-4 col-sm-4 col-md-4 col-lg-4">
-                                <File
-                                    type="file"
-                                    className="file"
-                                    name="file"
-                                    placeholder="File"
-                                    accept="image/*"
+                                <Input
+                                    type="url"
+                                    name="imageUrl"
+                                    label="Image URL"
+                                    placeholder="https://example.com/project.jpg"
+                                    maxLength={2048}
+                                    pattern="https://.+"
+                                    title="Use a direct HTTPS image URL."
                                     required={true}
                                 />
                             </div>

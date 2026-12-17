@@ -1,0 +1,74 @@
+.form-group input,
+.form-group label,
+.form-group textarea {
+    display: block;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+}
+
+.password-input-wrapper {
+    position: relative;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    display: grid;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    transform: translateY(-50%);
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: #555;
+    cursor: pointer;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #6389aa;
+    outline-offset: 1px;
+}
+
+input[type="text"],
+input[type="url"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+textarea,
+select {
+    box-sizing: border-box;
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.password-input-wrapper input {
+    padding-right: 44px;
+}
+
+input,
+select {
+    height: 40px;
+}
+
+label:first-letter {
+    text-transform: uppercase;
+}
+
+.required-symbol {
+    margin-left: 0.2em;
+    color: #dc3545;
+    font-weight: bold;
+}
+
+input[data-user-edited="true"]:invalid:not(:disabled),
+textarea[data-user-edited="true"]:invalid:not(:disabled),
+select[data-user-edited="true"]:invalid:not(:disabled) {
+    border: 1px solid #dc3545;
+    box-shadow: 0 0 0 1px rgba(220, 53, 69, 0.2);
+}

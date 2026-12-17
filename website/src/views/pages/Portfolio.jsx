@@ -40,7 +40,7 @@ function Portfolio(props) {
                         return (
                             <div className="col-sm-4" key={key}>
                                 <Thumbnail
-                                    url={data.file}
+                                    url={data.imageUrl}
                                     title={data.title}
                                     subtitle={data.subtitle}
                                 />

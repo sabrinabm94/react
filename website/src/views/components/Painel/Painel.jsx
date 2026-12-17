@@ -4,6 +4,7 @@ import { useState } from "react";
 import DeleteData from "../../../services/DeleteData/DeleteData";
 import Alert from "../Alert/Alert";
 import ConfirmationModal from "../ConfirmationModal/ConfirmationModal";
+import "./Painel.css";
 
 function Painel(props) {
     const [isDeleting, setIsDeleting] = useState(false);
@@ -28,7 +29,11 @@ function Painel(props) {
 
     return (
         <>
-            <div className="panel panel-default text-center" id={props.dataId} data-testid="painel-component">
+            <article
+                className="panel panel-default text-center"
+                id={props.dataId}
+                data-testid="painel-component"
+            >
                 <div className="row">
                     <div className="col-sm-2">
                         <button
@@ -48,9 +53,9 @@ function Painel(props) {
                 {deleteError && !confirmDelete && (
                     <Alert type="danger" message={deleteError} />
                 )}
-                <div className="panel-heading">
+                <header className="panel-heading">
                     <h2 className="title">{props.title}</h2>
-                </div>
+                </header>
                 <div className="panel-body">
                     <p
                         className="content"
@@ -59,10 +64,10 @@ function Painel(props) {
                         {props.content}
                     </p>
                 </div>
-                <div className="panel-footer">
+                <footer className="panel-footer">
                     <h3 className="subtitle">{props.subtitle}</h3>
-                </div>
-            </div>
+                </footer>
+            </article>
             {confirmDelete && (
                 <ConfirmationModal
                     title="Confirmar exclusão"

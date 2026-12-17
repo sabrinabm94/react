@@ -15,5 +15,8 @@ describe("Picture", () => {
         );
         let component = screen.getByTestId("picture-component");
         expect(component).toBeInTheDocument();
+        expect(component.tagName).toBe("IMG");
+        expect(component).toHaveAttribute("alt", "picture");
+        expect(screen.getByRole("img", { name: "picture" })).toBe(component);
     });
 });

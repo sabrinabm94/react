@@ -21,5 +21,11 @@ describe("Carousel", () => {
         );
         let component = screen.getByTestId("carousel-component");
         expect(component).toBeInTheDocument();
+        expect(
+            screen.getByRole("button", { name: "Previous slide" })
+        ).toBeInTheDocument();
+        expect(
+            screen.getByRole("button", { name: "Go to slide 1" })
+        ).toBeInTheDocument();
     });
 });

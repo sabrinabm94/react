@@ -1,0 +1,44 @@
+.carousel-indicators li.active {
+    background-color: var(--brand-color);
+}
+
+.carousel-control.right,
+.carousel-control.left {
+    background-image: none;
+    color: var(--brand-color);
+}
+
+.carousel-indicators button {
+    box-sizing: border-box;
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background: transparent;
+}
+
+.carousel-indicators button:focus-visible {
+    outline: 2px solid #303030;
+    outline-offset: 2px;
+}
+
+.carousel-indicators li.active button {
+    background-color: var(--brand-color);
+}
+
+.item h3 {
+    margin: 30px 0;
+    font-size: 19px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.375;
+}
+
+.item .subtitle {
+    margin-bottom: 60px;
+}
+
+.item span {
+    font-style: normal;
+}

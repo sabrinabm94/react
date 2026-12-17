@@ -1,0 +1,14 @@
+.page-header {
+    margin: 0;
+}
+
+.page-header .subtitle,
+.jumbotron {
+    color: #fff;
+}
+
+.jumbotron {
+    padding: 100px 25px;
+    background-color: var(--brand-color);
+    font-family: Montserrat, sans-serif;
+}

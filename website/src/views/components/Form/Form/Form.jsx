@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ref, storage, uploadBytes, getDownloadURL } from "../../../../firebase-storage";
 import SetData from "../../../../services/SetData/SetData";
 import Alert from "../../Alert/Alert";
 import ConfirmationModal from "../../ConfirmationModal/ConfirmationModal";
@@ -22,6 +21,18 @@ function Form({
         setIsFormValid(formRef.current?.checkValidity() ?? false);
     }, []);
 
+    const updateFormValidity = (event) => {
+        const target = event.target;
+        if (
+            target instanceof HTMLElement &&
+            target.matches("input, textarea, select")
+        ) {
+            target.dataset.userEdited = "true";
+        }
+
+        setIsFormValid(event.currentTarget.checkValidity());
+    };
+
     const sendData = (event) => {
         event.preventDefault();
 
@@ -32,11 +43,7 @@ function Form({
 
         for (let element of formElements) {
             if (element?.name && !element.disabled) {
-                if (element.type === "file" && element.files?.length > 0) {
-                    form[element.name] = element.files[0];
-                } else {
-                    form[element.name] = element.value;
-                }
+                form[element.name] = element.value;
             }
         }
 
@@ -55,16 +62,11 @@ function Form({
         setError("");
 
         try {
-            if (form.file) {
-                const file = form.file;
-                const fileRef = ref(storage, `${collection}/${file.name}`);
-                await uploadBytes(fileRef, file);
-                form.fileUrl = await getDownloadURL(fileRef);
-                delete form.file;
-            }
-
             await SetData(collection, form);
             formRef.current?.reset();
+            formRef.current
+                ?.querySelectorAll("[data-user-edited]")
+                .forEach((field) => delete field.dataset.userEdited);
             setIsFormValid(formRef.current?.checkValidity() ?? false);
             setPendingForm(null);
             setSuccess("Informações cadastradas com sucesso.");
@@ -87,8 +89,8 @@ function Form({
                 <form
                     ref={formRef}
                     onSubmit={sendData}
-                    onInput={(event) => setIsFormValid(event.currentTarget.checkValidity())}
-                    onChange={(event) => setIsFormValid(event.currentTarget.checkValidity())}
+                    onInput={updateFormValidity}
+                    onChange={updateFormValidity}
                     className={className}
                     id={className}
                     data-testid="form-component"
@@ -104,7 +106,7 @@ function Form({
                         title="Confirmar cadastro"
                         message="Deseja salvar estas informações?"
                         error={error}
-                        confirmLabel="Salvar"
+                        confirmLabel="Sim"
                         isBusy={isSubmitting}
                         onCancel={() => {
                             if (!isSubmitting) {

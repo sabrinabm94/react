@@ -15,7 +15,7 @@ const RegisterUser = ({ onAuthChange }) => {
     return (
         <div id="admin-users" className="container-fluid text-center bg-grey">
             <section className="section admin-users">
-                <h2 className="title">Users</h2>
+                <h1 className="title">Users</h1>
                 <h2 className="subtitle">New register</h2>
                 <AuthProtector ref={authProtectorComponent} link="/login" />
                 <RegisterOrLoginUser

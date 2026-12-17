@@ -1,0 +1,7 @@
+@media screen and (min-width: 998px) {
+    .page-login {
+        display: block;
+        max-width: 70%;
+        margin: 0 auto;
+    }
+}

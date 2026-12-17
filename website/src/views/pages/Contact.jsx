@@ -101,7 +101,7 @@ function Contact(props) {
                     </Form>
                 </div>
             </div>
-            <Picture url={elements.file} className="picture" alt="map" />
+            <Picture url={elements.imageUrl} className="picture" alt="map" />
         </section>
     );
 }

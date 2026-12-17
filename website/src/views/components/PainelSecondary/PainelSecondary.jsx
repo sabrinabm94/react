@@ -1,35 +1,25 @@
-import React, { useState } from "react";
-import Button from "../Button/Button";
+import React from "react";
 import Text from "../Text/Text";
+import "../Painel/Painel.css";
 
 const PainelSecondary = (props) => {
-    const [text, setText] = useState("");
-
-    const handleBreaklines = (data) => {
-        if (data && data !== null && data !== undefined && data !== "") {
-            setText(data);
-        }
-    };
-
     return (
-        <div className="panel panel-default text-center" data-testid="painel-secondary-component">
-            <div className="panel-heading">
+        <article className="panel panel-default text-center" data-testid="painel-secondary-component">
+            <header className="panel-heading">
                 <h2 className="title">{props.title}</h2>
-            </div>
+            </header>
             <div className="panel-body">
-                <Text className="content" text={props.description} parentCallback={handleBreaklines} />
+                <Text className="content" text={props.description} />
             </div>
-            <div className="panel-footer">
+            <footer className="panel-footer">
                 <h3 className="subtitle">{props.value}</h3>
-                <a className="link" href={props.link}>
-                    <Button
-                        text="Sign Up"
-                        type="submit"
-                        disabled={true}
-                    />
-                </a>
-            </div>
-        </div>
+                {props.link && (
+                    <a className="link btn btn-primary" href={props.link}>
+                        Sign Up
+                    </a>
+                )}
+            </footer>
+        </article>
     );
 };
 

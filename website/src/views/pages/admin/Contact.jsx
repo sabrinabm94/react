@@ -5,7 +5,6 @@ import Textarea from "../../components/Form/Textarea/Textarea";
 import Button from "../../components/Button/Button";
 import Form from "../../components/Form/Form/Form";
 import Input from "../../components/Form/Input/Input";
-import File from "../../components/Form/File/File";
 
 //templates
 import ShowData from "../../templates/admin/ShowData";
@@ -70,12 +69,14 @@ class About extends Component {
                                 />
                             </div>
                             <div className="col-6 col-sm-6">
-                                <File
-                                    type="file"
-                                    className="file"
-                                    name="file"
-                                    placeholder="File"
-                                    accept="image/*"
+                                <Input
+                                    type="url"
+                                    name="imageUrl"
+                                    label="Map image URL"
+                                    placeholder="https://example.com/map.jpg"
+                                    maxLength={2048}
+                                    pattern="https://.+"
+                                    title="Use a direct HTTPS image URL."
                                 />
                             </div>
                             <div className="col-12 col-sm-12">

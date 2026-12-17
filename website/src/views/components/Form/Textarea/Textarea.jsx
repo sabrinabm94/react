@@ -1,8 +1,10 @@
-import React from "react";
+import React, { useId } from "react";
+import "../FormControls.css";
 
 const Textarea = (props) => {
     const label = props.label || props.placeholder || props.name;
-    const id = props.id || props.name || label;
+    const generatedId = useId();
+    const id = props.id || props.name || generatedId;
 
     return (
         <div className="form-group">

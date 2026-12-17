@@ -1,19 +1,17 @@
-import { Component } from "react";
+function initializeGa() {
+    const trackingId = import.meta.env.VITE_FIREBASE_MEASUREMENT_ID;
+    if (!trackingId || typeof window === "undefined") return null;
 
-class Ga extends Component {
-    if(window) {
-        window.dataLayer = window.dataLayer || [];
+    window.dataLayer = window.dataLayer || [];
 
-        function gtag() {
-            window.dataLayer.push(arguments);
-        }
-
-        gtag('js', new Date());
-        gtag('config', 'YOUR_TRACKING_ID');
-
-        return gtag;
+    function gtag() {
+        window.dataLayer.push(arguments);
     }
 
-    
+    gtag("js", new Date());
+    gtag("config", trackingId);
+
+    return gtag;
 }
-export default Ga;
+
+export default initializeGa;

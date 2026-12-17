@@ -1,18 +1,25 @@
 // LoginUser.js
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import Input from "../../components/Form/Input/Input";
 import Button from "../../components/Button/Button";
 import RegisterOrLoginUser from "../../components/RegisterOrLoginUser/RegisterOrLoginUser";
+import "./LoginUser.css";
 
 const LoginUser = ({ onAuthChange }) => {
+    const navigate = useNavigate();
+
     const handleAuthChange = (authenticated) => {
-        onAuthChange(authenticated);
+        onAuthChange?.(authenticated);
+        if (authenticated) {
+            navigate("/admin/company", { replace: true });
+        }
     };
 
     return (
         <div id="page-login" className="container-fluid text-center bg-grey">
             <section className="section page-login">
-                <h2 className="title">Login</h2>
+                <h1 className="title">Login</h1>
                 <RegisterOrLoginUser
                     action="login"
                     id="loginForm"

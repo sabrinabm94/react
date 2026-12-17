@@ -15,7 +15,12 @@ function Dropdown({ className, id, buttonText, onOpen, children }) {
     //TODO: converter para pattern de composição
     return (
         <div className="dropdown-component" data-testid="dropdown-component">
-            <button onClick={handleToggle}>
+            <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={id}
+                onClick={handleToggle}
+            >
                 {buttonText}
             </button>
             {isOpen && (

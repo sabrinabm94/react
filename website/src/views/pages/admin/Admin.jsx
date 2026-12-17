@@ -1,5 +1,6 @@
 import React, { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
+import "./Admin.css";
 
 const Company = lazy(() => import("./Company"));
 const About = lazy(() => import("./About"));

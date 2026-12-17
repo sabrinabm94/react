@@ -16,6 +16,18 @@ const RegisterOrLoginUser = (props) => {
         setIsFormValid(formRef.current?.checkValidity() ?? false);
     }, []);
 
+    const updateFormValidity = (event) => {
+        const target = event.target;
+        if (
+            target instanceof HTMLElement &&
+            target.matches("input, textarea, select")
+        ) {
+            target.dataset.userEdited = "true";
+        }
+
+        setIsFormValid(event.currentTarget.checkValidity());
+    };
+
     const handleSubmit = async (event) => {
         event.preventDefault();
         const formElement = event.currentTarget;
@@ -48,7 +60,6 @@ const RegisterOrLoginUser = (props) => {
             }
 
             props.onAuthChange?.(true);
-            window.location.href = "/admin/company";
         } catch (loginError) {
             console.error("Could not sign in:", loginError);
             setError("Não foi possível entrar. Verifique suas credenciais e tente novamente.");
@@ -60,8 +71,8 @@ const RegisterOrLoginUser = (props) => {
             <form
                 ref={formRef}
                 onSubmit={handleSubmit}
-                onInput={(event) => setIsFormValid(event.currentTarget.checkValidity())}
-                onChange={(event) => setIsFormValid(event.currentTarget.checkValidity())}
+                onInput={updateFormValidity}
+                onChange={updateFormValidity}
                 className={props.className}
                 id={props.id}
                 data-testid="register-or-login-user-component"

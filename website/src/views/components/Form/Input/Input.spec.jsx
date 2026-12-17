@@ -1,4 +1,5 @@
 import React, { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 
 import Input from "./Input";
 
@@ -25,5 +26,27 @@ describe("Input", () => {
         expect(
             screen.getByText("*", { selector: ".required-symbol" })
         ).toBeInTheDocument();
+    });
+
+    it("toggles password visibility with an accessible control", async () => {
+        const user = userEvent.setup();
+
+        render(
+            <Input
+                type="password"
+                name="password"
+                placeholder="Password"
+                required={true}
+            />
+        );
+
+        const passwordInput = screen.getByLabelText(/Password/);
+        expect(passwordInput).toHaveAttribute("type", "password");
+
+        await user.click(screen.getByRole("button", { name: "Mostrar senha" }));
+        expect(passwordInput).toHaveAttribute("type", "text");
+
+        await user.click(screen.getByRole("button", { name: "Ocultar senha" }));
+        expect(passwordInput).toHaveAttribute("type", "password");
     });
 });
