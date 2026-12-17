@@ -1,0 +1,13 @@
+.app-footer {
+    padding: 30px;
+    text-align: center;
+}
+
+.app-footer .glyphicon {
+    margin-bottom: 20px;
+    color: var(--brand-color);
+}
+
+.app-footer__copyright {
+    display: block;
+}
