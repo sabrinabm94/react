@@ -15,6 +15,19 @@ Aplicação web construída com **React 18** para apresentar conteúdo de uma em
 
 ---
 
+## Organização do código
+
+- `src/app`: inicialização da aplicação e composição das rotas.
+- `src/features`: páginas e componentes agrupados por domínio (`admin`, `auth`, `contact`, `portfolio`, entre outros).
+- `src/shared/ui` e `src/shared/layouts`: componentes e estruturas visuais reutilizados.
+- `src/shared/services` e `src/shared/contexts`: serviços e contextos compartilhados.
+- `src/infrastructure/firebase`: configuração e integração com o Firebase.
+- `src/main.jsx`: ponto de entrada do Vite.
+
+Imports internos podem usar o alias `@/` para apontar para `src/`.
+
+---
+
 # 🌐 Aplicação Online
 
 📍 [**website-sabrinabm94.web.app**](https://website-sabrinabm94.web.app)

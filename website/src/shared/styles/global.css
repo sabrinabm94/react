@@ -1,0 +1,129 @@
+:root {
+    --brand-color: #f4511e;
+    --admin-color: #6389aa;
+    --text-color: #818181;
+}
+
+body {
+    margin: 0;
+    font: 400 15px Lato, sans-serif;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+        monospace;
+}
+
+h2 {
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+body,
+h2 {
+    color: var(--text-color);
+}
+
+h3,
+h4 {
+    font-size: 18px;
+    font-weight: 400;
+}
+
+h4 {
+    color: #303030;
+}
+
+.bg-grey {
+    background-color: #f6f6f6;
+}
+
+.title,
+.card,
+.form,
+.subtitle {
+    margin-bottom: 30px;
+}
+
+.btn {
+    height: 40px;
+    border: none;
+}
+
+.fake-button {
+    border: none;
+    background-color: transparent;
+}
+
+.btn-primary {
+    width: 130px;
+}
+
+.logo-small {
+    font-size: 50px;
+    color: var(--brand-color);
+}
+
+.logo {
+    font-size: 200px;
+    color: var(--brand-color);
+}
+
+.content-spaced {
+    margin: 20px;
+    padding: 20px;
+    background-color: white;
+}
+
+.highlight {
+    border: 1px solid lightgrey;
+    border-radius: 10px;
+}
+
+.slideanim {
+    visibility: hidden;
+}
+
+.slide {
+    animation: slide 1s;
+    visibility: visible;
+}
+
+@keyframes slide {
+    from {
+        opacity: 0;
+        transform: translateY(70%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media screen and (min-width: 993px) {
+    .container-fluid {
+        padding: 30px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .col-sm-4 {
+        margin: 25px 0;
+        text-align: center;
+    }
+
+    .btn-lg {
+        width: 100%;
+        margin-bottom: 35px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .logo {
+        font-size: 150px;
+    }
+}

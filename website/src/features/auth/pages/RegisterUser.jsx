@@ -1,0 +1,60 @@
+// RegisterUser.js
+import React, { useRef } from "react";
+import Input from "@/shared/ui/forms/Input";
+import Button from "@/shared/ui/Button/Button";
+import RegisterOrLoginUser from "@/features/auth/components/RegisterOrLoginUser/RegisterOrLoginUser";
+import AuthProtector from "@/features/auth/guards/AuthProtector";
+
+const RegisterUser = ({ onAuthChange }) => {
+    const authProtectorComponent = useRef(null);
+
+    const handleAuthChange = (authenticated) => {
+        onAuthChange(authenticated);
+    };
+
+    return (
+        <div id="admin-users" className="container-fluid text-center bg-grey">
+            <section className="section admin-users">
+                <h1 className="title">Users</h1>
+                <h2 className="subtitle">New register</h2>
+                <AuthProtector ref={authProtectorComponent} link="/login" />
+                <RegisterOrLoginUser
+                    action="register"
+                    id="registerForm"
+                    className="registerForm"
+                    email="email"
+                    password="password"
+                    button="registerButton"
+                    onAuthChange={handleAuthChange} // Corrigido
+                >
+                    <div className="row">
+                        <div className="col-12 col-sm-12">
+                            <Input
+                                type="text"
+                                className="input"
+                                id="email"
+                                name="email"
+                                placeholder="Email"
+                            />
+                            <Input
+                                type="text"
+                                className="input"
+                                id="password"
+                                name="password"
+                                placeholder="Password"
+                            />
+                            <Button
+                                type="button"
+                                className="btn-primary registerButton"
+                                id="registerButton"
+                                text="Register"
+                            />
+                        </div>
+                    </div>
+                </RegisterOrLoginUser>
+            </section>
+        </div>
+    );
+};
+
+export default RegisterUser;

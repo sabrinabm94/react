@@ -1,10 +1,9 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import "./index.css";
-import "./styles/global.css";
-import App from "./App";
-import reportWebVitals from "./reportWebVitals";
-import ReportHandler from './services/ReportHandler';
+import "@/shared/styles/global.css";
+import App from "@/app/App";
+import reportWebVitals from "@/shared/analytics/reportWebVitals";
+import ReportHandler from "@/shared/analytics/ReportHandler";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(

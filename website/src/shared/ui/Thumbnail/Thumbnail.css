@@ -1,0 +1,14 @@
+.thumbnail {
+    border: 0;
+    border-radius: 0;
+}
+
+.thumbnail img {
+    height: 100%;
+    margin-bottom: 10px;
+}
+
+.thumbnail .picture {
+    margin: 30px 0;
+    height: 300px;
+}
