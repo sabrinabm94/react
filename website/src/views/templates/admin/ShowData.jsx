@@ -2,15 +2,20 @@ import React, { useEffect, useState } from "react";
 import Dropdown from "../../components/Dropdown/Dropdown";
 import Button from "../../components/Button/Button";
 import DeleteData from "../../../services/DeleteData/DeleteData";
+import UpdateData from "../../../services/UpdateData/UpdateData";
 import FindAllByCollection from "../../../services/FindAllByCollection/FindAllByCollection";
 import Alert from "../../components/Alert/Alert";
 import ConfirmationModal from "../../components/ConfirmationModal/ConfirmationModal";
+import EditRecordModal from "./EditRecordModal";
 
 function ShowData({ collection, registerTitleInList }) {
     const [elements, setElements] = useState([]);
     const [pendingDelete, setPendingDelete] = useState(null);
+    const [editingRecord, setEditingRecord] = useState(null);
     const [isDeleting, setIsDeleting] = useState(false);
+    const [isUpdating, setIsUpdating] = useState(false);
     const [deleteError, setDeleteError] = useState("");
+    const [updateError, setUpdateError] = useState("");
 
     // Função para buscar dados
     const handleGetData = () => {
@@ -47,6 +52,29 @@ function ShowData({ collection, registerTitleInList }) {
         }
     };
 
+    const handleUpdateData = async (form) => {
+        if (!editingRecord) return;
+
+        setIsUpdating(true);
+        setUpdateError("");
+        const updatedRecord = { ...form, id: editingRecord.id };
+
+        try {
+            await UpdateData(collection, editingRecord.id, updatedRecord);
+            setElements((currentElements) =>
+                currentElements.map((element) =>
+                    element.id === editingRecord.id ? updatedRecord : element
+                )
+            );
+            setEditingRecord(null);
+        } catch (error) {
+            console.error("Could not update admin record:", error);
+            setUpdateError("Não foi possível atualizar o registro. Tente novamente.");
+        } finally {
+            setIsUpdating(false);
+        }
+    };
+
     useEffect(() => {
         handleGetData().catch(error => console.error("Error in useEffect handleGetData:", error));
     }, [collection]);
@@ -54,7 +82,7 @@ function ShowData({ collection, registerTitleInList }) {
     return (
         <div id="admin-show-data" className="container-fluid text-center bg-grey">
             <section className="section show-data">
-                <h2 className="subtitle">Delete</h2>
+                <h2 className="subtitle">Manage records</h2>
                 <Dropdown
                     className="show-data-dropdown"
                     id="show-data-dropdown"
@@ -67,7 +95,20 @@ function ShowData({ collection, registerTitleInList }) {
                                 <li className="show-data-dropdown-item" key={element.id} id={element.id}>
                                     <p>{element[registerTitleInList]}</p>
                                     <Button
+                                        className="btn-secondary"
+                                        aria-label={`Editar ${element[registerTitleInList] || "registro"}`}
+                                        disabled={isDeleting || isUpdating}
+                                        onClick={() => {
+                                            setUpdateError("");
+                                            setEditingRecord(element);
+                                        }}
+                                    >
+                                        edit
+                                    </Button>
+                                    <Button
                                         className="btn-danger"
+                                        aria-label={`Excluir ${element[registerTitleInList] || "registro"}`}
+                                        disabled={isDeleting || isUpdating}
                                         onClick={() => {
                                             setDeleteError("");
                                             setPendingDelete(element);
@@ -83,7 +124,24 @@ function ShowData({ collection, registerTitleInList }) {
                     </>
                 </Dropdown>
                 {deleteError && <Alert type="danger" message={deleteError} />}
+                {updateError && !editingRecord && (
+                    <Alert type="danger" message={updateError} />
+                )}
             </section>
+            {editingRecord && (
+                <EditRecordModal
+                    record={editingRecord}
+                    collection={collection}
+                    titleField={registerTitleInList}
+                    isBusy={isUpdating}
+                    error={updateError}
+                    onCancel={() => {
+                        setUpdateError("");
+                        setEditingRecord(null);
+                    }}
+                    onSave={handleUpdateData}
+                />
+            )}
             {pendingDelete && (
                 <ConfirmationModal
                     title="Confirmar exclusão"

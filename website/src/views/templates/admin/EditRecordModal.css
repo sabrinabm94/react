@@ -1,0 +1,28 @@
+.edit-record-modal {
+    width: min(100%, 42rem);
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+}
+
+.edit-record-form .edit-record-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 0 1rem;
+}
+
+.edit-record-fields input,
+.edit-record-fields textarea {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.edit-record-fields textarea {
+    min-height: 7rem;
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.edit-record-form .confirmation-modal-actions {
+    margin-top: 0;
+}

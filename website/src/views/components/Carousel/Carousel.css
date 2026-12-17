@@ -1,5 +1,14 @@
+.carousel-indicators {
+    margin: auto;
+}
+
+.carousel-indicators li {
+    display: inline-block;
+}
+
 .carousel-indicators li.active {
     background-color: var(--brand-color);
+    display: block;
 }
 
 .carousel-control.right,
@@ -16,6 +25,7 @@
     border: 1px solid #fff;
     border-radius: 50%;
     background: transparent;
+    display: none;
 }
 
 .carousel-indicators button:focus-visible {

@@ -90,6 +90,8 @@ npm start
 
 O Vite informa o endereço local ao iniciar; por padrão, `http://localhost:5173`. A página de login fica em `/login` e a área administrativa em `/admin/company`.
 
+Nas páginas administrativas, abra **Register list** para editar um registro existente com **edit** ou removê-lo com **x**. Edições e remoções pedem confirmação; para imagens, informe uma URL HTTPS externa.
+
 ### Executar testes
 
 ```bash

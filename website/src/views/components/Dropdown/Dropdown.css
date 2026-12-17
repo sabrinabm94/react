@@ -7,3 +7,19 @@
     display: inline-block;
     margin-right: 10px;
 }
+
+.show-data-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 10px;
+}
+
+.show-data-dropdown-item p {
+    flex: 1;
+    margin: 0;
+}
+
+.show-data-dropdown-item button {
+    margin: 0;
+}
